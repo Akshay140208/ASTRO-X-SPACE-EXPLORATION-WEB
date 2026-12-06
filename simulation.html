@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTRO-X | Full 360° Cinematic Solar System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-screen responsive canvas for the solar system animation -->
+  <canvas id="solarCanvas" aria-label="ASTRO-X Cinematic Solar System Animation"></canvas>
+
+  <div class="hud-left">
+    <div class="hud-title-row">
+      <h1>ASTRO-X</h1>
+      <span id="pauseBadge" class="status-badge">Paused</span>
+    </div>
+    <div>
+      <p>The Solar System Simulation</p>
+    </div>
+  </div>
+
+  <div class="hud-right" id="speedControls" role="group" aria-label="Simulation Controls">
+    <button class="speed-btn" data-speed="0.15" type="button">Slow</button>
+    <button class="speed-btn active" data-speed="0.38" type="button">Normal</button>
+    <button class="speed-btn" data-speed="0.95" type="button">Fast</button>
+    <span class="hud-divider" aria-hidden="true"></span>
+    <button class="speed-btn active" id="labelsToggle" type="button">Labels: On</button>
+  </div>
+
+  <script src="sim.js"></script>
+</body>
+</html>
