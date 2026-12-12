@@ -52,7 +52,6 @@ if (menu) {
 // --- Custom Exploration Order ---
 // Rearrange the lines below to change the order of pages
 const tourOrder = [
-    { file: 'index.html', title: 'Homepage' },
     { file: 'space.html', title: 'What is Space?' },
     { file: 'universe.html', title: 'The Universe' },
     { file: 'galaxies.html', title: 'Galaxies' },
@@ -86,18 +85,4 @@ if (startBtn && tourOrder.length > 0) {
     startBtn.href = tourOrder[0].file;
 }
 
-// Updates the bottom-right "Next →" button on every topic page
-const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-const currentIndex = tourOrder.findIndex(item => item.file === currentPage);
-const nextLink = document.querySelector('.pager a:last-child');
 
-if (currentIndex !== -1 && nextLink) {
-    const nextItem = tourOrder[currentIndex + 1];
-    if (nextItem) {
-        nextLink.href = nextItem.file;
-        nextLink.textContent = `Next: ${nextItem.title} →`;
-    } else {
-        nextLink.href = 'index.html';
-        nextLink.textContent = 'Back to Home →';
-    }
-}
