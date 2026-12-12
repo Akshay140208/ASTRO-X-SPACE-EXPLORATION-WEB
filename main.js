@@ -54,23 +54,24 @@ if (menu) {
 const tourOrder = [
     { file: 'space.html', title: 'What is Space?' },
     { file: 'universe.html', title: 'The Universe' },
-    { file: 'galaxies.html', title: 'Galaxies' },
-    { file: 'milky-way.html', title: 'Milky Way' },
     { file: 'solar-system.html', title: 'Solar System' },
     { file: 'sun.html', title: 'The Sun' },
     { file: 'mercury.html', title: 'Mercury' },
     { file: 'venus.html', title: 'Venus' },
     { file: 'earth.html', title: 'Earth' },
-    { file: 'moon.html', title: 'The Moon' },
     { file: 'mars.html', title: 'Mars' },
     { file: 'jupiter.html', title: 'Jupiter' },
     { file: 'saturn.html', title: 'Saturn' },
     { file: 'uranus.html', title: 'Uranus' },
     { file: 'neptune.html', title: 'Neptune' },
+    { file: 'moon.html', title: 'The Moon' },
     { file: 'stars.html', title: 'Stars' },
+    { file: 'constellations.html', title: 'Constellations' },
+    { file: 'galaxies.html', title: 'Galaxies' },
+    { file: 'milky-way.html', title: 'Milky Way' },
     { file: 'nebulae.html', title: 'Nebulae' },
-    { file: 'supernovae.html', title: 'Supernovae' },
     { file: 'black-holes.html', title: 'Black Holes' },
+    { file: 'supernovae.html', title: 'Supernovae' },
     { file: 'asteroids.html', title: 'Asteroids' },
     { file: 'comets.html', title: 'Comets' },
     { file: 'meteors.html', title: 'Meteors' },
@@ -80,5 +81,23 @@ const tourOrder = [
 ];
 
 // Updates the "Start exploring" button on index.html to the 1st item in tourOrder
+const startBtn = document.querySelector('.hero .btn');
+if (startBtn && tourOrder.length > 0) {
+    startBtn.href = tourOrder[0].file;
+}
 
+// Updates the bottom-right "Next →" button on every topic page
+const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+const currentIndex = tourOrder.findIndex(item => item.file === currentPage);
+const nextLink = document.querySelector('.pager a:last-child');
 
+if (currentIndex !== -1 && nextLink) {
+    const nextItem = tourOrder[currentIndex + 1];
+    if (nextItem) {
+        nextLink.href = nextItem.file;
+        nextLink.textContent = `Next: ${nextItem.title} →`;
+    } else {
+        nextLink.href = 'index.html';
+        nextLink.textContent = 'Back to Home →';
+    }
+}
