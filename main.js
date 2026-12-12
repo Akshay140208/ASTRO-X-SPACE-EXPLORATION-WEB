@@ -80,9 +80,5 @@ const tourOrder = [
 ];
 
 // Updates the "Start exploring" button on index.html to the 1st item in tourOrder
-const startBtn = document.querySelector('.hero .btn');
-if (startBtn && tourOrder.length > 0) {
-    startBtn.href = tourOrder[0].file;
-}
 
 
