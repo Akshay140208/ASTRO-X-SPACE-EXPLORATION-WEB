@@ -52,6 +52,7 @@ if (menu) {
 // --- Custom Exploration Order ---
 // Rearrange the lines below to change the order of pages
 const tourOrder = [
+    { file: 'index.html', title: 'Homepage' },
     { file: 'space.html', title: 'What is Space?' },
     { file: 'universe.html', title: 'The Universe' },
     { file: 'galaxies.html', title: 'Galaxies' },
