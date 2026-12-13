@@ -80,14 +80,17 @@ const tourOrder = [
     { file: 'missions.html', title: 'Space Missions' }
 ];
 
-// Updates the "Start exploring" button on index.html to the 1st item in tourOrder
-const startBtn = document.querySelector('.hero .btn');
-if (startBtn && tourOrder.length > 0) {
-    startBtn.href = tourOrder[0].file;
+const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+// Updates the "Start exploring" button ONLY on index.html
+if (currentPage === 'index.html') {
+    const startBtn = document.querySelector('.hero .btn');
+    if (startBtn && tourOrder.length > 0) {
+        startBtn.href = tourOrder[0].file;
+    }
 }
 
 // Updates the bottom-right "Next →" button on every topic page
-const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 const currentIndex = tourOrder.findIndex(item => item.file === currentPage);
 const nextLink = document.querySelector('.pager a:last-child');
 
